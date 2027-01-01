@@ -30,8 +30,9 @@ non-archived repositories, excluding the profile itself. Forks and templates
 are labeled. To feature a project, add its text to `FEATURED` in `catalog.py`
 and its thumbnail to `docs/media/<repository>.svg`.
 
-**Actions → Refresh profile** runs hourly at minute 27 UTC or on manual dispatch
-from `main`. GitHub may delay scheduled runs. The read-only job builds and tests
+**Actions → Refresh profile** runs every six hours at 02:07, 08:07, 14:07 and
+20:07 UTC. You can also run it manually from `main`. GitHub may delay scheduled
+runs. The read-only job builds and tests
 the two catalog files. If nothing changed, the write job stays skipped.
 
 For changes, a fresh checkout rebuilds the public catalog. The job publishes a
