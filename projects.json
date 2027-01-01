@@ -29,12 +29,6 @@
       "github-actions"
     ]
   },
-  "route-menu": {
-    "kind": "",
-    "sections": [
-      "networking"
-    ]
-  },
   "takt": {
     "kind": "",
     "sections": [
