@@ -14,12 +14,6 @@
 <tr><td><img src="docs/media/takt.svg" width="76" alt=""></td><td><strong><a href="https://github.com/kettarry/takt">Takt Glass</a></strong><br>Track CPU and GPU load and temperatures with Rainmeter widgets.</td></tr>
 </table>
 
-### Networking
-
-<table>
-<tr><td><img src="docs/media/route-menu.svg" width="76" alt=""></td><td><strong><a href="https://github.com/kettarry/route-menu">RouteMenu</a></strong><br>Manage kvas and nfqws domain lists on your router over SSH.</td></tr>
-</table>
-
 ### Audio & Books
 
 <table>
