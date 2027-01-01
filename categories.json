@@ -1,0 +1,26 @@
+[
+  {
+    "topic": "gaming",
+    "title": "Gaming"
+  },
+  {
+    "topic": "hardware-monitoring",
+    "title": "System Monitoring"
+  },
+  {
+    "topic": "networking",
+    "title": "Networking"
+  },
+  {
+    "topic": "audiobooks",
+    "title": "Audio & Books"
+  },
+  {
+    "topic": "ai",
+    "title": "AI & Automation"
+  },
+  {
+    "topic": "github-actions",
+    "title": "Development"
+  }
+]

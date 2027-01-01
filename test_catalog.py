@@ -17,14 +17,30 @@ PROFILE = project('kettarry', 'github-actions')
 
 
 class CatalogTest(unittest.TestCase):
+    def test_registry_is_the_only_category_source(self):
+        rows = json.loads(Path('categories.json').read_text(encoding='utf-8'))
+        self.assertEqual(list(catalog.SECTIONS.items()), [(r['topic'], r['title']) for r in rows])
+        valid = {'topic': 'test-tag', 'title': 'A & B'}
+        self.assertEqual(catalog.sections([valid]), {'test-tag': 'A & B'})
+        for bad in ([], {}, [valid, dict(valid, title='Another')],
+                    [valid, dict(valid, topic='another')], [dict(valid, title='Gaming ')],
+                    [dict(valid, topic='Bad tag')], [dict(valid, title=' ')], [None]):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                catalog.sections(bad)
+
+    def test_duplicate_json_keys_are_rejected(self):
+        with self.assertRaises(ValueError):
+            catalog.parse_registry('[{"topic":"one","topic":"two","title":"Demo"}]')
+
     def test_sections_match_topic_filters_not_platforms(self):
         rows = [PROFILE, project('waystone', 'windows', 'gaming'),
                 project('takt', 'hardware-monitoring', 'windows'),
                 project('route-menu', 'networking'), project('phonoteka', 'macos', 'audiobooks'),
                 project('example', 'ai', fork=True), project('starter', 'github-actions', is_template=True)]
         text = catalog.render(catalog.inventory(rows))
-        self.assertEqual(re.findall(r'^### (.+)$', text, re.M), [
-            'Gaming', 'System Monitoring', 'Networking', 'Audio & Books', 'AI & Automation', 'Development'])
+        used = {tag for row in rows[1:] for tag in row['topics']}
+        headings = [title for key, title in catalog.SECTIONS.items() if key in used]
+        self.assertEqual(re.findall(r'^### (.+)$', text, re.M), headings)
         for row in rows[1:]:
             self.assertEqual(text.count(f'href="https://github.com/kettarry/{row["name"]}"'), 1)
         self.assertIn('(fork)', text)
