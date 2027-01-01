@@ -22,10 +22,15 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(list(catalog.SECTIONS.items()), [(r['topic'], r['title']) for r in rows])
         valid = {'topic': 'test-tag', 'title': 'A & B'}
         self.assertEqual(catalog.sections([valid]), {'test-tag': 'A & B'})
-        for bad in ([], {}, [valid, valid], [valid, dict(valid, topic='another')],
+        for bad in ([], {}, [valid, dict(valid, title='Another')],
+                    [valid, dict(valid, topic='another')], [dict(valid, title='Gaming ')],
                     [dict(valid, topic='Bad tag')], [dict(valid, title=' ')], [None]):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 catalog.sections(bad)
+
+    def test_duplicate_json_keys_are_rejected(self):
+        with self.assertRaises(ValueError):
+            catalog.parse_registry('[{"topic":"one","topic":"two","title":"Demo"}]')
 
     def test_sections_match_topic_filters_not_platforms(self):
         rows = [PROFILE, project('waystone', 'windows', 'gaming'),

@@ -20,7 +20,7 @@ def sections(rows: list[dict]) -> dict[str, str]:
         topic, title = row['topic'], row['title']
         if not isinstance(topic, str) or not re.fullmatch('[a-z0-9][a-z0-9-]{0,49}', topic):
             raise ValueError('Invalid category topic')
-        if not isinstance(title, str) or not re.fullmatch('[A-Za-z0-9][A-Za-z0-9 &+/-]*', title):
+        if not isinstance(title, str) or not re.fullmatch('[A-Za-z0-9][A-Za-z0-9&+/-]*(?: [A-Za-z0-9&+/-]+)*', title):
             raise ValueError('Invalid category title')
         if topic in result or title in result.values():
             raise ValueError('Duplicate category topic or title')
@@ -28,7 +28,17 @@ def sections(rows: list[dict]) -> dict[str, str]:
     return result
 
 
-SECTIONS = sections(json.loads((ROOT / 'categories.json').read_text(encoding='utf-8')))
+def parse_registry(text: str) -> dict[str, str]:
+    def unique_fields(pairs):
+        fields = dict(pairs)
+        if len(fields) != len(pairs):
+            raise ValueError('Duplicate category field')
+        return fields
+
+    return sections(json.loads(text, object_pairs_hook=unique_fields))
+
+
+SECTIONS = parse_registry((ROOT / 'categories.json').read_text(encoding='utf-8'))
 FEATURED = {
     'waystone': ('Waystone', 'Follow the Path of Exile 2 campaign in an overlay that reads your game log.'),
     'takt': ('Takt Glass', 'Track CPU and GPU load and temperatures with Rainmeter widgets.'),
