@@ -22,3 +22,6 @@ jobs:
           persist-credentials: false
       - id: scope
         uses: ./.github/actions/shared-ci
+      - name: Verify the profile on documentation-only changes
+        if: steps.scope.outputs.docs_only == 'true'
+        run: make ci
