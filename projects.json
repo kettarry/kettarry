@@ -1,0 +1,50 @@
+{
+  ".github": {
+    "kind": "",
+    "sections": [
+      "github-actions"
+    ]
+  },
+  "delegation-receipts": {
+    "kind": "fork",
+    "sections": [
+      "ai"
+    ]
+  },
+  "hermes-lab": {
+    "kind": "",
+    "sections": [
+      "ai"
+    ]
+  },
+  "phonoteka": {
+    "kind": "",
+    "sections": [
+      "audiobooks"
+    ]
+  },
+  "repository-template": {
+    "kind": "template",
+    "sections": [
+      "github-actions"
+    ]
+  },
+  "route-menu": {
+    "kind": "",
+    "sections": [
+      "networking"
+    ]
+  },
+  "takt": {
+    "kind": "",
+    "sections": [
+      "hardware-monitoring"
+    ]
+  },
+  "waystone": {
+    "kind": "",
+    "sections": [
+      "gaming"
+    ]
+  }
+}

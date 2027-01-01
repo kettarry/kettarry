@@ -1,0 +1,26 @@
+name: Refresh profile
+on:
+  schedule:
+    - cron: '27 6 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency: profile-refresh
+
+jobs:
+  refresh:
+    if: github.repository == 'kettarry/kettarry' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build from public repositories
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: make refresh
+      - run: make ci
+      - name: Prepare review branch
+        run: bash scripts/prepare-update
