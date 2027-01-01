@@ -4,14 +4,11 @@ Choose a topic that describes the main task. The profile and saved repository
 views use the same filters, not operating systems. For example, the Gaming view
 uses `owner:kettarry topic:gaming`.
 
-| Section | Topic |
-| --- | --- |
-| Gaming | `gaming` |
-| System Monitoring | `hardware-monitoring` |
-| Networking | `networking` |
-| Audio & Books | `audiobooks` |
-| AI & Automation | `ai` |
-| Development | `github-actions` |
+Choose the `topic` for your section in [categories.json](categories.json).
+The profile and repository setup script use this file. To add a section, add a
+unique topic and English title in display order, then create the corresponding
+[repository view](https://github.com/repos) with `owner:kettarry topic:<topic>`.
+A new topic should describe the project, not the environment it runs in.
 
 Use one category by default. A project with two category topics appears in both
 sections. Use `github-actions` for projects about workflows and repository
