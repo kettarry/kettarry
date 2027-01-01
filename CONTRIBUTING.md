@@ -30,7 +30,16 @@ non-archived repositories, excluding the profile itself. Forks and templates
 are labeled. To feature a project, add its text to `FEATURED` in `catalog.py`
 and its thumbnail to `docs/media/<repository>.svg`.
 
-**Actions → Refresh profile** checks daily and can also run manually on `main`.
-When something changes, review the comparison linked in the run summary and
-open a pull request. Confirm visibility again before merging. The job never
-merges or pushes to `main`. With no changes it creates no branch.
+**Actions → Refresh profile** runs hourly at minute 27 UTC or on manual dispatch
+from `main`. GitHub may delay scheduled runs. The read-only job builds and tests
+the two catalog files. If nothing changed, the write job stays skipped.
+
+For changes, a fresh checkout rebuilds the public catalog. The job publishes a
+review branch only when the complete Git tree matches the tested one and `main`
+has not moved. Only `README.md` and `projects.json` can change. A different
+result waits for a new run. No personal token or access to private projects is
+needed. Pull requests do not trigger this workflow.
+
+Open the comparison in the run summary to create a pull request. Confirm the
+projects are still public before merging. The job cannot merge the PR and does
+not push to `main`.

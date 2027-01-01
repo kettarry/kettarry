@@ -1,14 +1,32 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Never publish a pull request checkout, a fork or a superseded run.
+[[ ${GITHUB_REPOSITORY:-} == kettarry/kettarry && ${GITHUB_REF:-} == refs/heads/main ]]
+case ${GITHUB_EVENT_NAME:-} in
+  schedule|workflow_dispatch) ;;
+  *) echo 'Unexpected publication event.' >&2; exit 1 ;;
+esac
 base=$(git rev-parse HEAD)
+[[ $base == "${GITHUB_SHA:-}" ]]
+[[ $(git ls-remote --exit-code origin refs/heads/main) == "$base"$'\trefs/heads/main' ]]
+
+# Reject unexpected changes rather than silently dropping them from the commit.
+git diff --cached --exit-code --quiet
+[[ -z $(git ls-files --others --exclude-standard) ]]
+git diff --exit-code --quiet -- . ':(exclude)README.md' ':(exclude)projects.json'
+for file in README.md projects.json; do
+  [[ -f $file && ! -L $file && ! -x $file ]]
+done
 git add -- README.md projects.json
+git diff --cached --check
+tree=$(git write-tree)
+[[ $tree == "${VERIFIED_TREE:?Missing verified catalog tree}" ]]
 if git diff --cached --quiet -- README.md projects.json; then
   echo 'The profile is up to date.' >> "$GITHUB_STEP_SUMMARY"
   exit 0
 fi
 
-tree=$(git write-tree)
 branch="catalog/refresh-$base-$tree"
 ref="refs/heads/$branch"
 existing=$(git ls-remote --heads origin "$ref")
