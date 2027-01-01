@@ -1,26 +1,56 @@
 name: Refresh profile
 on:
   schedule:
-    - cron: '27 6 * * *'
+    - cron: '27 * * * *'
   workflow_dispatch:
 
 permissions: {}
-
 concurrency: profile-refresh
 
 jobs:
-  refresh:
-    if: github.repository == 'kettarry/kettarry' && github.ref == 'refs/heads/main'
+  verify:
+    if: github.repository == 'kettarry/kettarry' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      tree: ${{ steps.result.outputs.tree }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build from public repositories
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: make refresh
+      - run: |
+          git add -- README.md projects.json
+          make ci
+      - name: Record the verified tree only when the catalog changed
+        id: result
+        run: |
+          tree=$(git write-tree)
+          if [[ $tree == "$(git rev-parse 'HEAD^{tree}')" ]]; then
+            echo 'The profile is up to date.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "tree=$tree" >> "$GITHUB_OUTPUT"
+          fi
+
+  publish:
+    needs: verify
+    if: needs.verify.outputs.tree != ''
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Build from public repositories
+      - name: Rebuild from current public data
         env:
           GH_TOKEN: ${{ github.token }}
         run: make refresh
-      - run: make ci
-      - name: Prepare review branch
+      - name: Publish the verified snapshot for review
+        env:
+          VERIFIED_TREE: ${{ needs.verify.outputs.tree }}
         run: bash scripts/prepare-update
