@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+base=$(git rev-parse HEAD)
+git add -- README.md projects.json
+if git diff --cached --quiet -- README.md projects.json; then
+  echo 'The profile is up to date.' >> "$GITHUB_STEP_SUMMARY"
+  exit 0
+fi
+
+tree=$(git write-tree)
+branch="catalog/refresh-$base-$tree"
+ref="refs/heads/$branch"
+existing=$(git ls-remote --heads origin "$ref")
+if [[ -z "$existing" ]]; then
+  git -c user.name='github-actions[bot]' \
+      -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+      commit -m 'Refresh the public project catalog' -- README.md projects.json
+  test "$(git rev-parse 'HEAD^{tree}')" = "$tree"
+  git push origin "HEAD:$ref"
+else
+  git fetch --no-tags --depth=2 origin "$ref"
+  if [[ $(git show -s --format=%P FETCH_HEAD) != "$base" || $(git rev-parse 'FETCH_HEAD^{tree}') != "$tree" ]]; then
+    echo 'The existing review branch has changed. Inspect it manually.' >&2
+    exit 1
+  fi
+fi
+
+echo "[Review the profile update and open a PR](https://github.com/kettarry/kettarry/compare/main...$branch?expand=1)" >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480">
+<defs>
+<clipPath id="c">
+<rect width="480" height="480" rx="60"/>
+</clipPath>
+</defs>
+<g clip-path="url(#c)">
+<g transform="scale(1.2) translate(-1070 0)">
+<defs>
+    <radialGradient id="sky" cx="79%" cy="42%" r="68%">
+      <stop stop-color="#1c3946"/>
+<stop offset="1" stop-color="#0c111a"/>
+    </radialGradient>
+    <linearGradient id="fade">
+      <stop stop-color="white" stop-opacity="0"/>
+<stop offset=".68" stop-color="white"/>
+    </linearGradient>
+    <mask id="right">
+<rect x="760" width="840" height="400" fill="url(#fade)"/>
+</mask>
+    <pattern id="mesh" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M0 40V0H40" stroke="#9ce8f8" stroke-opacity=".2" fill="none"/>
+      <circle r="2" fill="#9ce8f8" opacity=".55"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="400" fill="url(#sky)"/>
+  <g mask="url(#right)">
+    <rect width="1600" height="400" fill="url(#mesh)"/>
+    <path d="M510 245H640L710 216L785 228L858 185L898 196L937 169L965 213L991 180L1026 219L1076 155L1125 164L1176 125L1270 235L1340 225L1390 255L1445 192L1482 214L1548 160L1600 174V400H510Z" fill="#87e5fa" fill-opacity=".065" stroke="#87e5fa" stroke-width="3" stroke-opacity=".62"/>
+  </g>
+  </g>
+<g transform="translate(240 240)" fill="none">
+    <circle r="181" stroke="#98e6f8" stroke-opacity=".25" stroke-width="11" stroke-dasharray="2 9.375"/>
+    <circle r="162" stroke="#59818d" fill="#101922"/>
+    <g stroke-width="17" transform="rotate(-90)">
+      <g stroke="#283641">
+<circle r="131"/>
+<circle r="95"/>
+</g>
+      <circle r="131" stroke="#96e6f6" stroke-linecap="round" stroke-dasharray="648 824"/>
+      <circle r="95" stroke="#ffd096" stroke-linecap="round" stroke-dasharray="342 598"/>
+    </g>
+    <path stroke="#f3fcff" stroke-width="10" stroke-linecap="round" d="M-48 12V-8M-24 26V-26M0 43V-43M24 18V-18M48 9V-9"/>
+  </g>
+
+</g>
+</svg>

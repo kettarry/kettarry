@@ -1,41 +1,41 @@
-# Repository template
+![kettarry](docs/media/banner.svg)
 
-![Repository template by kettarry](docs/media/banner.svg)
+[![CI](https://img.shields.io/github/actions/workflow/status/kettarry/kettarry/ci.yml?branch=main&label=CI&style=flat)](https://github.com/kettarry/kettarry/actions/workflows/ci.yml?query=branch%3Amain)
 
-[![CI: GitHub Actions](https://img.shields.io/badge/CI-GitHub%20Actions-0969da?style=flat)](.github/workflows/ci.yml)
+### Gaming
 
-**English** · [Русский](README.ru.md) | [Create a repository](#create-a-repository) · [README starter](docs/readme-starter.md) · [CI](#checks)
+<table>
+<tr><td><img src="docs/media/waystone.svg" width="76" alt=""></td><td><strong><a href="https://github.com/kettarry/waystone">Waystone</a></strong><br>Follow the Path of Exile 2 campaign in an overlay that reads your game log.</td></tr>
+</table>
 
-Start a project with a shared CI workflow and a README that shows what the project does before asking people to install it.
+### System Monitoring
 
-## Create a repository
+<table>
+<tr><td><img src="docs/media/takt.svg" width="76" alt=""></td><td><strong><a href="https://github.com/kettarry/takt">Takt Glass</a></strong><br>Track CPU and GPU load and temperatures with Rainmeter widgets.</td></tr>
+</table>
 
-Sign in with `gh auth login` as `kettarry` and install `jq`. Choose **one** command in the [defaults checkout](https://github.com/kettarry/.github#create-a-repository):
+### Networking
 
-```sh
-gh repo clone kettarry/.github kettarry-defaults
-cd kettarry-defaults
-./scripts/new-repo --public my-project
-# Or, for a private project on GitHub Pro:
-# ./scripts/new-repo --private my-project
-```
+<table>
+<tr><td><img src="docs/media/route-menu.svg" width="76" alt=""></td><td><strong><a href="https://github.com/kettarry/route-menu">RouteMenu</a></strong><br>Manage kvas and nfqws domain lists on your router over SSH.</td></tr>
+</table>
 
-**Use this template** only copies files. For an untouched template commit, use `--resume` (public) or `--resume-private` (private) to finish setup. Do not use these modes to migrate an existing project.
+### Audio & Books
 
-## Make it yours
+<table>
+<tr><td><img src="docs/media/phonoteka.svg" width="76" alt=""></td><td><strong><a href="https://github.com/kettarry/phonoteka">Phonoteka</a></strong><br>Find Russian-language audiobooks by title, author or narrator.</td></tr>
+</table>
 
-1. Copy the [README starter](docs/readme-starter.md) into `README.md`. Edit the title, subtitle and colors in [banner.svg](docs/media/banner.svg) or replace it with your own artwork. Use the [badge block](docs/readme-starter.md#badges) under the banner in both languages. This template links to the workflow file so copied READMEs never show another project’s build status.
-2. Show a real task with a screenshot or command and its output. Link to the actual download or quick start. Remove unused sections, starter files and links before publishing.
-3. Use English by default for all public content, including documentation, issues, PR titles and descriptions, commit messages and release notes. Keep Russian as a separate localization in `README.ru.md` and `*.ru.md` guides. Link both versions to each other.
+### AI & Automation
 
-## Checks
+<table>
+<tr><td><img src="docs/media/hermes-lab.svg" width="76" alt=""></td><td><strong><a href="https://github.com/kettarry/hermes-lab">Hermes Lab</a></strong><br>Send a ComfyUI job from your Mac to a Windows PC and get the image back on your Mac.</td></tr>
+<tr><td colspan="2"><strong><a href="https://github.com/kettarry/delegation-receipts">delegation-receipts</a></strong> (fork)<br>Check an AI agent’s work against its files and test results.</td></tr>
+</table>
 
-The [shared action](https://github.com/kettarry/.github/tree/main/actions/ci) checks workflows and scans Git history on every PR and push to `main`. For a [known lightweight diff](https://github.com/kettarry/.github/blob/main/actions/ci/scope.py) (READMEs, documentation, images or repository metadata), it checks whitespace without running `make ci`. Code, mixed changes, unknown paths, missing history and manual runs get full checks. The template does not subscribe to tag pushes. If a release workflow calls this action on a tag, it runs full checks. Local `make ci` still runs everything.
+### Development
 
-Keep `fetch-depth: 0`. For extra builds, expose the action’s `docs_only` output on the CI job and use `needs: ci` with `if: needs.ci.outputs.docs_only != 'true'` on the build job. Never filter the required workflow itself. A documentation edit needs no version bump or release.
-
-Keep the required `CI gate` and put project checks in `make ci`. If a document is a build input, exclude it from the fast path in the project wrapper before using this template.
-
-[Dependabot](.github/dependabot.yml) checks GitHub Actions weekly. Add the package ecosystems your project uses. Only `@kettarry` authorizes merges in public repositories, including shared CI updates. Squash each PR and delete its source branch after merging.
-
-GitHub inherits the security policy and issue and PR templates from [kettarry/.github](https://github.com/kettarry/.github) unless the project provides its own.
+<table>
+<tr><td colspan="2"><strong><a href="https://github.com/kettarry/.github">.github</a></strong><br>Shared workflows, issue forms and pull request templates.</td></tr>
+<tr><td colspan="2"><strong><a href="https://github.com/kettarry/repository-template">repository-template</a></strong> (template)<br>Start a repository with shared CI checks.</td></tr>
+</table>
